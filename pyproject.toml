@@ -1,17 +1,79 @@
 [project]
 name = "dlsl"
 version = "0.1.0"
-description = "Add your description here"
+description = "Dura Lex, Sed Lex"
 readme = "README.md"
 authors = [
     { name = "matteo", email = "matteo.ballu@gmail.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "attrs>=26.1.0",
+    "cattrs>=26.2.1",
+    "markdown-it-py[plugins]>=4.3.0",
+    "packaging>=26.4",
+    "pyyaml>=6.0.4",
+    "typer>=0.29.3",
+]
 
 [project.scripts]
-dlsl = "dlsl:main"
+dlsl = "dlsl:main:app"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.170.32",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# N.B. tests are linted & formatted like the rest of the code, but exempted from
+# docstring rules below (see per-file-ignores). Mypy checks src only.
+
+[tool.ruff.lint]
+select = [
+    "F",
+    "B",
+    "E7",
+    "E9",
+    "D",
+    "D417",
+    "PTH"
+]
+ignore = [
+    "F401",
+    "F841",
+    "D104",
+    "D105",
+
+]
+fixable = ["ALL"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["D"]
+
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src"]
+
+check_untyped_defs = true     # check functions core
+warn_redundant_casts = true
+warn_unused_ignores = true    # check for useless "# type: ignore"
+warn_unreachable = true       # usefull for pattern matching with a assert_never() clause
+strict_equality = true        # forbid comparison such as `1=="1"`
+
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+
