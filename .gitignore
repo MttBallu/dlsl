@@ -7,7 +7,7 @@ wheels/
 *.egg-info
 
 # Project files and folders
-
+examples/
 
 
 # Markdown editor
